@@ -12,7 +12,9 @@ final class WpmProtocol
     public const MODBUS_REQUEST = '{E310B701-4AE7-458E-B618-EC13A1A6F6A8}';
     public const MODBUS_CHILD = '{77B31ABB-18FA-4B91-BB63-E5B2AB5588F4}';
 
+    /** Parent-to-child data flow. The WPM gateway sends this GUID to its children. */
     public const GATEWAY_TO_DEVICE = '{D8EC7C74-BDD3-42DC-9F2C-2C7F06D6B39D}';
+    /** Child-to-parent data flow. Device and Discovery send this GUID to the WPM gateway. */
     public const DEVICE_TO_GATEWAY = '{4EA13E05-12A6-4288-AFE5-EB2F7472E9A8}';
 
     public const MODULE_GATEWAY = '{D36BAE3A-0E80-4DE1-A74A-9C58F35E21E2}';

@@ -32,9 +32,10 @@ Register tables live in `libs/data/` so addresses, factors and confirmation flag
 
 1. Install the official Modbus RTU/TCP modules.
 2. Add this library from the repository URL.
-3. Create a Modbus Gateway with the heat-pump device ID. LWPM RTU typically uses 9600 or 19200 baud, 8 data bits, and the parity/stop bits set on the WPM. NWPM Modbus TCP uses port 502 and slave ID 1.
-4. Create a Dimplex WPM Gateway below that Modbus Gateway.
-5. Create a Dimplex WPM Device below the Dimplex gateway and choose the firmware profile.
+3. Create a Modbus Gateway with the heat-pump device ID. LWPM RTU over a Waveshare RS485 interface uses a Client Socket as the Modbus Gateway parent, with the gateway set to Modbus RTU. Baud rate is typically 9600 or 19200, 8 data bits, and the parity/stop bits set on the WPM. NWPM Modbus TCP uses port 502 and slave ID 1.
+4. Create a Dimplex WPM Gateway and select that Modbus Gateway as the parent. Do not select the Client Socket or Serial Port.
+5. Create a Dimplex WPM Device below the Dimplex WPM Gateway and choose the firmware profile.
+6. Optional: create Dimplex WPM Discovery and select the same Dimplex WPM Gateway as the parent. Discovery does not connect directly to the Modbus Gateway.
 
 Default profile: `lwpm_rtu_l23_m` (WPM L23/M, address range 1–207). Optional groups heat source, power, room control and test/firmware are disabled by default.
 

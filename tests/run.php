@@ -108,9 +108,25 @@ foreach ($modules as $folder => $moduleName) {
 }
 
 $discoveryParents = json_decode((new DimplexWPMDiscovery())->GetCompatibleParents(), true);
-check(($discoveryParents['type'] ?? '') === 'require', 'discovery requires a parent');
+check(($discoveryParents['type'] ?? '') === 'connect', 'discovery connects to an existing WPM gateway');
 check(($discoveryParents['moduleIDs'][0] ?? '') === WpmProtocol::MODULE_GATEWAY, 'discovery parent is the WPM gateway');
 check(json_decode(file_get_contents(__DIR__ . '/../DimplexWPMDiscovery/module.json'), true)['id'] === WpmProtocol::MODULE_DISCOVERY, 'discovery module id matches protocol constant');
+
+$gatewayMeta = json_decode(file_get_contents(__DIR__ . '/../DimplexWPMGateway/module.json'), true);
+$deviceMeta = json_decode(file_get_contents(__DIR__ . '/../DimplexWPMDevice/module.json'), true);
+$discoveryMeta = json_decode(file_get_contents(__DIR__ . '/../DimplexWPMDiscovery/module.json'), true);
+$gatewayParents = json_decode((new DimplexWPMGateway())->GetCompatibleParents(), true);
+check(($gatewayParents['moduleIDs'][0] ?? '') === WpmProtocol::MODBUS_GATEWAY_MODULE, 'WPM gateway parent is the official Modbus Gateway');
+check(($gatewayMeta['parentRequirements'][0] ?? '') === WpmProtocol::MODBUS_REQUEST, 'WPM gateway sends the Modbus request data flow');
+check(in_array(WpmProtocol::MODBUS_CHILD, $gatewayMeta['implemented'] ?? [], true), 'WPM gateway implements the Modbus child data flow');
+check(in_array(WpmProtocol::DEVICE_TO_GATEWAY, $gatewayMeta['implemented'] ?? [], true), 'WPM gateway implements child-to-parent data flow');
+check(($gatewayMeta['childRequirements'][0] ?? '') === WpmProtocol::GATEWAY_TO_DEVICE, 'WPM gateway sends parent-to-child data flow');
+foreach (['device' => $deviceMeta, 'discovery' => $discoveryMeta] as $name => $meta) {
+    check(($meta['parentRequirements'][0] ?? '') === WpmProtocol::DEVICE_TO_GATEWAY, $name . ' parent requirement is the child-to-parent data flow');
+    check(($meta['implemented'][0] ?? '') === WpmProtocol::GATEWAY_TO_DEVICE, $name . ' implements the parent-to-child data flow');
+    check(in_array($meta['parentRequirements'][0] ?? '', $gatewayMeta['implemented'] ?? [], true), $name . ' parent requirement is implemented by the WPM gateway');
+    check(in_array($gatewayMeta['childRequirements'][0] ?? '', $meta['implemented'] ?? [], true), $name . ' implements the WPM gateway child requirement');
+}
 
 $gatewayForm = file_get_contents(__DIR__ . '/../DimplexWPMGateway/form.json');
 $gatewayModule = file_get_contents(__DIR__ . '/../DimplexWPMGateway/module.php');
