@@ -1,0 +1,95 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../libs/bootstrap.php';
+
+$failures = 0;
+
+function check(bool $condition, string $message): void
+{
+    global $failures;
+    if ($condition) {
+        echo "OK  {$message}\n";
+        return;
+    }
+    $failures++;
+    echo "FAIL {$message}\n";
+}
+
+$codecPayload = RegisterCodec::encodeRegister(-125, 'int16');
+check(RegisterCodec::decodeRegister($codecPayload, 'int16') === -125, 'signed temperature roundtrip');
+check(RegisterCodec::applyFactor(215, 0.1) === 21.5, 'factor 0.1');
+check(RegisterCodec::removeFactor(21.5, 0.1) === 215, 'inverse factor');
+check(HeatQuantity::combine(12, 34, 56) === 5600340012, 'heat quantity formula');
+
+$guardRegister = [
+    'ident' => 'OperatingMode',
+    'writeFunctionCode' => 6,
+    'factor' => 1,
+    'minRaw' => 0,
+    'maxRaw' => 5,
+    'dataType' => 'uint16'
+];
+check(WriteGuard::assertWritable($guardRegister, 1, [], true) === 1, 'valid operating mode write');
+
+$rejected = false;
+try {
+    WriteGuard::assertWritable($guardRegister, 9, [], true);
+} catch (RuntimeException $exception) {
+    $rejected = true;
+}
+check($rejected, 'out of range write is rejected');
+
+$locked = false;
+try {
+    WriteGuard::assertWritable(['ident' => 'Status', 'writeFunctionCode' => 0], 1, [], true);
+} catch (RuntimeException $exception) {
+    $locked = true;
+}
+check($locked, 'read-only register write is rejected');
+
+$catalog = new RegisterCatalog(__DIR__ . '/../libs/data');
+$profile = $catalog->loadProfile('lwpm_rtu_l23_m');
+$groups = $catalog->defaultGroups($profile);
+check($groups['status'] === true && $groups['power'] === false, 'optional groups disabled by default');
+check($catalog->findByIdent($profile, 'OutdoorTemp')['readAddress'] === 1, 'outdoor temperature address');
+check($catalog->findByIdent($profile, 'RoomAddress')['confirmed'] === false, 'room address 64 stays unconfirmed');
+check($catalog->findByIdent($profile, 'SmartGrid')['readAddress'] === 374, 'smart grid register');
+
+$tcp = $catalog->loadProfile('nwpm_tcp_jlm');
+check($catalog->findByIdent($tcp, 'OperatingMode')['readAddress'] === 5015, 'NWPM operating mode address');
+check($catalog->findByIdent($tcp, 'HeatHeating14')['readAddress'] === 5096, 'NWPM heat quantity address');
+check($catalog->findByIdent($tcp, 'Status')['readAddress'] === 103, 'NWPM status address stays 103');
+
+$importer = new ModbusJsonImporter();
+$imported = $importer->importFile(__DIR__ . '/../libs/data/modbus.json');
+check(count($imported['addresses']) === 35, 'modbus.json address count');
+check($imported['intervalMs'] === 1000, 'modbus.json interval');
+$report = $importer->compareWithProfile($imported, $profile);
+$matched = 0;
+foreach ($report as $row) {
+    if (!empty($row['matched'])) {
+        $matched++;
+    }
+}
+check($matched === 35, 'every export name matches a catalog register');
+check($catalog->findByIdent($profile, 'RoomAddress')['writeLocked'] === true, 'unconfirmed room address writes stay locked');
+
+$uuids = [
+    json_decode(file_get_contents(__DIR__ . '/../library.json'), true)['id'],
+    json_decode(file_get_contents(__DIR__ . '/../DimplexWPMGateway/module.json'), true)['id'],
+    json_decode(file_get_contents(__DIR__ . '/../DimplexWPMDevice/module.json'), true)['id'],
+    json_decode(file_get_contents(__DIR__ . '/../DimplexWPMConfigurator/module.json'), true)['id'],
+    json_decode(file_get_contents(__DIR__ . '/../DimplexWPMDiscovery/module.json'), true)['id'],
+];
+foreach ($uuids as $uuid) {
+    check((bool) preg_match('/^\{[0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}\}$/', $uuid), 'UUID v4 ' . $uuid);
+}
+
+if ($failures > 0) {
+    fwrite(STDERR, "{$failures} checks failed\n");
+    exit(1);
+}
+
+echo "All checks passed\n";

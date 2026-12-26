@@ -1,0 +1,21 @@
+{
+    "elements": [
+        {
+            "type": "Select",
+            "name": "Transport",
+            "caption": "Transport",
+            "options": [
+                { "caption": "LWPM Modbus RTU", "value": "rtu" },
+                { "caption": "NWPM Modbus TCP", "value": "tcp" }
+            ]
+        },
+        {
+            "type": "ValidationTextBox",
+            "name": "ProfileId",
+            "caption": "WPM variant / firmware profile"
+        }
+    ],
+    "status": [
+        { "code": 102, "icon": "active", "caption": "Configurator ready" }
+    ]
+}

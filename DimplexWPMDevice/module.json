@@ -1,0 +1,12 @@
+{
+    "id": "{88E7AA32-DF0A-4217-B30A-68521D6C7A84}",
+    "name": "Dimplex WPM Device",
+    "type": 3,
+    "vendor": "Dimplex",
+    "aliases": ["WPM", "Heat pump", "Wärmepumpe"],
+    "url": "https://github.com/tlowcode/SymconDimplexLWPM",
+    "parentRequirements": ["{D8EC7C74-BDD3-42DC-9F2C-2C7F06D6B39D}"],
+    "childRequirements": [],
+    "implemented": ["{4EA13E05-12A6-4288-AFE5-EB2F7472E9A8}"],
+    "prefix": "DWD"
+}

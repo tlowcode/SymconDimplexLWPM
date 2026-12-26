@@ -1,0 +1,48 @@
+{
+    "translations": {
+        "de": {
+            "Active": "Aktiv",
+            "Transport": "Transport",
+            "LWPM Modbus RTU": "LWPM Modbus RTU",
+            "NWPM Modbus TCP": "NWPM Modbus TCP",
+            "WPM variant / firmware profile": "WPM-Variante / Firmwareprofil",
+            "Poll interval": "Abfrageintervall",
+            "Request delay": "Anfrageverzögerung",
+            "Cache lifetime": "Cache-Lebensdauer",
+            "Register read function": "Lesefunktion für Register",
+            "Use profile default (FC 4, matching modbus.json)": "Profilvorgabe verwenden (FC 4, wie in modbus.json)",
+            "Force FC 3 Read Holding Registers": "FC 3 Holding-Register erzwingen",
+            "Force FC 4 Read Input Registers": "FC 4 Input-Register erzwingen",
+            "Write protection": "Schreibschutz",
+            "Place this gateway below the IP-Symcon Modbus Gateway. Device ID, RTU serial settings and TCP host stay on that parent.": "Dieses Gateway unter dem IP-Symcon Modbus Gateway anlegen. Geräte-ID, RTU-Seriellparameter und TCP-Host bleiben am übergeordneten Gateway.",
+            "Poll now": "Jetzt abfragen",
+            "Clear cache": "Cache leeren",
+            "Gateway active": "Gateway aktiv",
+            "Gateway inactive": "Gateway inaktiv",
+            "No Modbus Gateway parent": "Kein Modbus-Gateway als Parent",
+            "Communication error": "Kommunikationsfehler"
+        },
+        "en": {
+            "Active": "Active",
+            "Transport": "Transport",
+            "LWPM Modbus RTU": "LWPM Modbus RTU",
+            "NWPM Modbus TCP": "NWPM Modbus TCP",
+            "WPM variant / firmware profile": "WPM variant / firmware profile",
+            "Poll interval": "Poll interval",
+            "Request delay": "Request delay",
+            "Cache lifetime": "Cache lifetime",
+            "Register read function": "Register read function",
+            "Use profile default (FC 4, matching modbus.json)": "Use profile default (FC 4, matching modbus.json)",
+            "Force FC 3 Read Holding Registers": "Force FC 3 Read Holding Registers",
+            "Force FC 4 Read Input Registers": "Force FC 4 Read Input Registers",
+            "Write protection": "Write protection",
+            "Place this gateway below the IP-Symcon Modbus Gateway. Device ID, RTU serial settings and TCP host stay on that parent.": "Place this gateway below the IP-Symcon Modbus Gateway. Device ID, RTU serial settings and TCP host stay on that parent.",
+            "Poll now": "Poll now",
+            "Clear cache": "Clear cache",
+            "Gateway active": "Gateway active",
+            "Gateway inactive": "Gateway inactive",
+            "No Modbus Gateway parent": "No Modbus Gateway parent",
+            "Communication error": "Communication error"
+        }
+    }
+}

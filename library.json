@@ -1,0 +1,12 @@
+{
+    "id": "{D50E43E7-BA65-4013-A017-E0DBF8F50793}",
+    "author": "Ti Low",
+    "name": "Dimplex WPM",
+    "url": "https://github.com/tlowcode/SymconDimplexLWPM",
+    "version": "1.0",
+    "build": 0,
+    "date": 1798243200,
+    "compatibility": {
+        "version": "8.1"
+    }
+}
