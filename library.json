@@ -4,7 +4,7 @@
     "name": "Dimplex WPM",
     "url": "https://github.com/tlowcode/SymconDimplexLWPM",
     "version": "1.0",
-    "build": 1,
+    "build": 2,
     "date": 1798243200,
     "compatibility": {
         "version": "8.1"

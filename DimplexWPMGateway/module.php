@@ -16,7 +16,6 @@ class DimplexWPMGateway extends IPSModuleStrict
         $this->RegisterPropertyInteger('RequestDelayMs', 50);
         $this->RegisterPropertyInteger('CacheTtlMs', 5000);
         $this->RegisterPropertyBoolean('WriteProtection', false);
-        $this->RegisterPropertyInteger('ReadFunctionOverride', 0);
         $this->RegisterPropertyBoolean('Active', true);
 
         $this->RegisterTimer('PollTimer', 0, 'DWG_Poll($_IPS[\'TARGET\']);');
@@ -94,6 +93,7 @@ class DimplexWPMGateway extends IPSModuleStrict
                 'read' => $this->handleRead($data),
                 'write' => $this->handleWrite($data),
                 'poll' => $this->handlePollRequest($data),
+                'probe' => $this->handleProbe($data),
                 default => json_encode(['ok' => false, 'error' => 'Unknown command.']),
             };
         } catch (Throwable $exception) {
@@ -230,6 +230,60 @@ class DimplexWPMGateway extends IPSModuleStrict
     }
 
     /**
+     * Read every profile point with FC 1, FC 3 and FC 4. Never writes.
+     *
+     * @param array<string, mixed> $data
+     */
+    private function handleProbe(array $data): string
+    {
+        if (!$this->hasModbusParent()) {
+            throw new RuntimeException('No Modbus Gateway parent.');
+        }
+
+        $profileId = (string) ($data['ProfileId'] ?? $this->ReadPropertyString('ProfileId'));
+        $catalog = new RegisterCatalog();
+        $profile = $catalog->loadProfile($profileId);
+        $lines = [];
+
+        foreach ($profile['registers'] ?? [] as $register) {
+            if (!is_array($register) || ($register['ident'] ?? '') === '') {
+                continue;
+            }
+
+            $ident = (string) $register['ident'];
+            $address = (int) ($register['readAddress'] ?? 0);
+            $unavailable = !empty($register['unavailable']);
+
+            foreach ([1, 3, 4] as $function) {
+                $lines[] = $this->probeOne($ident, $address, $function, (string) ($register['dataType'] ?? 'uint16'), $unavailable);
+            }
+        }
+
+        return json_encode([
+            'ok' => true,
+            'profileId' => $profileId,
+            'writeProtection' => $this->ReadPropertyBoolean('WriteProtection'),
+            'requestDelayMs' => $this->ReadPropertyInteger('RequestDelayMs'),
+            'lines' => $lines
+        ]);
+    }
+
+    private function probeOne(string $ident, int $address, int $function, string $dataType, bool $unavailable): string
+    {
+        $hex = '';
+        try {
+            $response = $this->modbusRequest($function, $address, 1, '');
+            $hex = strtoupper(bin2hex($response));
+            $raw = RegisterCodec::decodeResponse($response, $function, $dataType);
+            $rawText = is_bool($raw) ? ($raw ? '1' : '0') : (string) $raw;
+
+            return ProbeReport::line($ident, $address, $function, true, $rawText, '', $hex, $unavailable);
+        } catch (Throwable $exception) {
+            return ProbeReport::line($ident, $address, $function, false, '', $exception->getMessage(), $hex, $unavailable);
+        }
+    }
+
+    /**
      * @param array<string, mixed> $config
      * @return array<string, float|int|bool>
      */
@@ -265,10 +319,6 @@ class DimplexWPMGateway extends IPSModuleStrict
         }
 
         $function = (int) $register['readFunctionCode'];
-        $override = $this->ReadPropertyInteger('ReadFunctionOverride');
-        if ($override !== 0 && ($function === 3 || $function === 4)) {
-            $function = $override;
-        }
 
         $response = $this->modbusRequest($function, (int) $register['readAddress'], 1, '');
         $raw = RegisterCodec::decodeResponse($response, $function, (string) $register['dataType']);

@@ -112,6 +112,25 @@ check(($discoveryParents['type'] ?? '') === 'require', 'discovery requires a par
 check(($discoveryParents['moduleIDs'][0] ?? '') === WpmProtocol::MODULE_GATEWAY, 'discovery parent is the WPM gateway');
 check(json_decode(file_get_contents(__DIR__ . '/../DimplexWPMDiscovery/module.json'), true)['id'] === WpmProtocol::MODULE_DISCOVERY, 'discovery module id matches protocol constant');
 
+$gatewayForm = file_get_contents(__DIR__ . '/../DimplexWPMGateway/form.json');
+$gatewayModule = file_get_contents(__DIR__ . '/../DimplexWPMGateway/module.php');
+$gatewayLocale = file_get_contents(__DIR__ . '/../DimplexWPMGateway/locale.json');
+check(!str_contains($gatewayForm, 'ReadFunctionOverride'), 'gateway form has no read function override');
+check(!str_contains($gatewayModule, 'ReadFunctionOverride'), 'gateway code has no read function override');
+check(!str_contains($gatewayLocale, 'ReadFunctionOverride') && !str_contains($gatewayLocale, 'Lesefunktion für Register'), 'gateway locale has no read function override');
+check(str_contains(file_get_contents(__DIR__ . '/../DimplexWPMDevice/form.json'), 'DWD_ProbeFunctions($id);'), 'device form has the probe button');
+check((new ReflectionMethod('DimplexWPMDevice', 'ProbeFunctions'))->isPublic(), 'device probe method is public');
+$deviceLocale = file_get_contents(__DIR__ . '/../DimplexWPMDevice/locale.json');
+check(str_contains($deviceLocale, 'Funktionscodes prüfen') && str_contains($deviceLocale, 'Probe function codes'), 'device locale has DE and EN probe labels');
+check(
+    ProbeReport::line('Status', 103, 4, true, '2', '', '020002', false) === 'PROBE ident=Status addr=103 fc=4 ok=1 raw=2 hex=020002',
+    'successful probe line is copyable'
+);
+check(
+    ProbeReport::line('Status', 103, 1, false, '', 'Invalid coil response.', '0100', false) === 'PROBE ident=Status addr=103 fc=1 ok=0 error=Invalid coil response. hex=0100',
+    'failed probe line is copyable'
+);
+
 if ($failures > 0) {
     fwrite(STDERR, "{$failures} checks failed\n");
     exit(1);
