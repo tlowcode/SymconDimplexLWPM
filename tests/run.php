@@ -87,6 +87,31 @@ foreach ($uuids as $uuid) {
     check((bool) preg_match('/^\{[0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}\}$/', $uuid), 'UUID v4 ' . $uuid);
 }
 
+if (!class_exists('IPSModuleStrict')) {
+    eval('class IPSModuleStrict { protected function HasActiveParent(): bool { return false; } }');
+}
+
+$modules = [
+    'DimplexWPMGateway' => 'Dimplex WPM Gateway',
+    'DimplexWPMDevice' => 'Dimplex WPM Device',
+    'DimplexWPMConfigurator' => 'Dimplex WPM Configurator',
+    'DimplexWPMDiscovery' => 'Dimplex WPM Discovery',
+];
+foreach ($modules as $folder => $moduleName) {
+    $meta = json_decode(file_get_contents(__DIR__ . '/../' . $folder . '/module.json'), true);
+    check(($meta['name'] ?? '') === $moduleName, $folder . ' module name');
+    check(str_replace(' ', '', (string) ($meta['name'] ?? '')) === $folder, $folder . ' class name matches module name');
+    require_once __DIR__ . '/../' . $folder . '/module.php';
+    check(class_exists($folder), $folder . ' class loads against IPSModuleStrict');
+    $method = new ReflectionMethod($folder, 'HasActiveParent');
+    check($method->getDeclaringClass()->getName() === 'IPSModuleStrict', $folder . ' uses inherited HasActiveParent');
+}
+
+$discoveryParents = json_decode((new DimplexWPMDiscovery())->GetCompatibleParents(), true);
+check(($discoveryParents['type'] ?? '') === 'require', 'discovery requires a parent');
+check(($discoveryParents['moduleIDs'][0] ?? '') === WpmProtocol::MODULE_GATEWAY, 'discovery parent is the WPM gateway');
+check(json_decode(file_get_contents(__DIR__ . '/../DimplexWPMDiscovery/module.json'), true)['id'] === WpmProtocol::MODULE_DISCOVERY, 'discovery module id matches protocol constant');
+
 if ($failures > 0) {
     fwrite(STDERR, "{$failures} checks failed\n");
     exit(1);
