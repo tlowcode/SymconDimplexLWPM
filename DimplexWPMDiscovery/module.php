@@ -25,7 +25,7 @@ class DimplexWPMDiscovery extends IPSModuleStrict
     public function GetCompatibleParents(): string
     {
         return json_encode([
-            'type' => 'require',
+            'type' => 'connect',
             'moduleIDs' => [WpmProtocol::MODULE_GATEWAY]
         ], JSON_THROW_ON_ERROR);
     }
