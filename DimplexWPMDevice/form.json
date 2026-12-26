@@ -17,6 +17,7 @@
     ],
     "actions": [
         { "type": "Button", "caption": "Update now", "onClick": "DWD_Update($id);" },
+        { "type": "Button", "caption": "Probe function codes", "onClick": "DWD_ProbeFunctions($id);" },
         { "type": "TestCenter" }
     ],
     "status": [

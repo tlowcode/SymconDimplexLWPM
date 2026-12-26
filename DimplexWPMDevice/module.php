@@ -179,6 +179,52 @@ class DimplexWPMDevice extends IPSModuleStrict
         $this->SetStatus(IS_ACTIVE);
     }
 
+    public function ProbeFunctions(): void
+    {
+        if (!$this->HasActiveParent()) {
+            $this->SendDebug('Probe', 'PROBE error=No WPM gateway parent.', 0);
+            $this->SetStatus(201);
+            return;
+        }
+
+        $profileId = $this->ReadPropertyString('ProfileId');
+        $this->SendDebug('Probe', 'PROBE begin profile=' . $profileId . ' writes=none', 0);
+
+        $result = $this->SendDataToParent(json_encode([
+            'DataID' => WpmProtocol::DEVICE_TO_GATEWAY,
+            'Command' => 'probe',
+            'SenderID' => $this->InstanceID,
+            'ProfileId' => $profileId,
+            'Groups' => $this->groupMap(),
+            'WritesEnabled' => false
+        ]));
+
+        $decoded = json_decode((string) $result, true);
+        if (!is_array($decoded) || empty($decoded['ok'])) {
+            $message = is_array($decoded) ? (string) ($decoded['error'] ?? 'Probe failed.') : 'Probe failed.';
+            $this->SendDebug('Probe', 'PROBE error=' . $message, 0);
+            $this->SetStatus(202);
+            return;
+        }
+
+        $this->SendDebug(
+            'Probe',
+            'PROBE gateway writeProtection=' . (!empty($decoded['writeProtection']) ? '1' : '0')
+                . ' requestDelayMs=' . (int) ($decoded['requestDelayMs'] ?? 0),
+            0
+        );
+
+        $lines = $decoded['lines'] ?? [];
+        if (is_array($lines)) {
+            foreach ($lines as $line) {
+                $this->SendDebug('Probe', (string) $line, 0);
+            }
+        }
+
+        $this->SendDebug('Probe', 'PROBE end profile=' . $profileId, 0);
+        $this->SetStatus(IS_ACTIVE);
+    }
+
     private function syncVariables(): void
     {
         $catalog = new RegisterCatalog();

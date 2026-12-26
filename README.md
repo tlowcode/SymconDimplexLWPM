@@ -38,6 +38,8 @@ Register tables live in `libs/data/` so addresses, factors and confirmation flag
 
 Default profile: `lwpm_rtu_l23_m` (WPM L23/M, address range 1–207). Optional groups heat source, power, room control and test/firmware are disabled by default.
 
+To compare function codes on the installed controller, open the Dimplex WPM Device, click **Probe function codes** (German: **Funktionscodes prüfen**), and copy the `Probe` lines from the instance debug output. The probe reads every point in the active profile with FC 1, FC 3 and FC 4. It uses the gateway request delay and does not write.
+
 The current NWPM product page lists firmware A1.6.0–B1.3.0 and user interface v16. The older NWPM Modbus TCP page still lists firmware A1.5.0 and user interface v12. Register maps follow the Modbus TCP pages, not the NWPM firmware number.
 
 BMS note from the Dimplex project planning handbook: primary pump M11 and secondary pump M16, or heating pump M13 depending on the hydraulic layout, must remain wired to the WPM so pump prerun/overrun and safety functions stay active.
@@ -81,9 +83,9 @@ NWPM TCP keeps operating-data and status addresses, and remaps settings: operati
 - Register 67 is named Test in the export and SWa_Index in the EMS documentation.
 - Register 64 as Raumadresse is not present in the official room-control description. Official room selection uses register 272 on RTU and 5065 on Modbus TCP. Writes to register 64 stay locked.
 - Smart Grid coils 3 and 4 are documented as R/W for WPM L20.2 to L23.7. modbus.json and this library keep them read-only.
-- The older NWPM Modbus TCP page lists only FC 01 in the extracted function-code table. Current Modbus TCP examples use holding-register reads. The library defaults to FC 4 to match modbus.json; FC 3 can be forced on the gateway.
+- The older NWPM Modbus TCP page lists only FC 01 in the extracted function-code table. Current Modbus TCP examples use holding-register reads. The library reads registers with FC 4 to match modbus.json. The device probe button tries FC 1, FC 3 and FC 4 and writes the result to the debug output.
 - Handbook hysteresis for heating lists register 47 for L23/M and leaves the J column blank. The J profile keeps address 47 and marks it unconfirmed.
-- Official documentation lists both FC 3 and FC 4 for register reads. The export and the default profile use FC 4. FC 3 can be forced on the gateway.
+- Official documentation lists both FC 3 and FC 4 for register reads. The export and the profile use FC 4. The device probe button records whether FC 1, FC 3 and FC 4 succeed on the installed controller.
 - Older NWPM Modbus TCP pages describe operating temperatures as Float 16 bit °C. The current Modbus TCP Betriebsdaten page lists int16 0.1 °C, matching RTU and modbus.json.
 - The EMS page lists Smart Grid range 0–12 and omits values 10 and 13. The Smart Grid page and handbook list 0, 10, 11, 12, 13.
 - BMS outdoor-temperature wiki unit column says °C while the range −999…999 and KNX scaling are 0.1 °C. Factor 0.1 is kept.
