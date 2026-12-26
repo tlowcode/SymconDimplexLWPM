@@ -255,7 +255,11 @@ class DimplexWPMDevice extends IPSModuleStrict
             $writable = ((int) ($register['writeFunctionCode'] ?? 0)) !== 0
                 && $this->ReadPropertyBoolean('WritesEnabled')
                 && empty($register['writeLocked']);
-            $this->EnableAction($ident, $writable);
+            if ($writable) {
+                $this->EnableAction($ident);
+            } else {
+                $this->DisableAction($ident);
+            }
             $position++;
         }
 
@@ -267,7 +271,7 @@ class DimplexWPMDevice extends IPSModuleStrict
                 $ident = (string) $aggregate['ident'];
                 $keep[] = $ident;
                 $this->RegisterVariableFloat($ident, $this->Translate((string) $aggregate['name']), (string) $aggregate['profile'], $position);
-                $this->EnableAction($ident, false);
+                $this->DisableAction($ident);
                 $position++;
             }
         }

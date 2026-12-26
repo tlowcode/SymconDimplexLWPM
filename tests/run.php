@@ -88,7 +88,11 @@ foreach ($uuids as $uuid) {
 }
 
 if (!class_exists('IPSModuleStrict')) {
-    eval('class IPSModuleStrict { protected function HasActiveParent(): bool { return false; } }');
+    eval('class IPSModuleStrict {
+        protected function HasActiveParent(): bool { return false; }
+        protected function EnableAction(string $Ident): bool { return $Ident !== ""; }
+        protected function DisableAction(string $Ident): bool { return $Ident !== ""; }
+    }');
 }
 
 $modules = [
@@ -146,6 +150,33 @@ check(
     ProbeReport::line('Status', 103, 1, false, '', 'Invalid coil response.', '0100', false) === 'PROBE ident=Status addr=103 fc=1 ok=0 error=Invalid coil response. hex=0100',
     'failed probe line is copyable'
 );
+
+$enableAction = new ReflectionMethod('IPSModuleStrict', 'EnableAction');
+check($enableAction->getNumberOfParameters() === 1, 'IPSModuleStrict EnableAction takes only the ident');
+check($enableAction->getNumberOfRequiredParameters() === 1, 'IPSModuleStrict EnableAction requires the ident');
+
+$phpFiles = [];
+$iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(__DIR__ . '/..'));
+foreach ($iterator as $file) {
+    if ($file->isFile() && str_ends_with($file->getFilename(), '.php') && !str_contains($file->getPathname(), '/tests/')) {
+        $phpFiles[] = $file->getPathname();
+    }
+}
+$twoArgumentEnableAction = false;
+foreach ($phpFiles as $phpFile) {
+    $source = file_get_contents($phpFile);
+    if (preg_match('/EnableAction\s*\([^)]*,/', $source) === 1) {
+        $twoArgumentEnableAction = true;
+    }
+}
+check(!$twoArgumentEnableAction, 'library EnableAction calls pass only the ident');
+check(str_contains(file_get_contents(__DIR__ . '/../DimplexWPMDevice/module.php'), 'DisableAction($ident)'), 'device disables actions with DisableAction');
+
+$createDevice = new ReflectionMethod('DimplexWPMConfigurator', 'CreateDevice');
+check($createDevice->getReturnType() !== null && (string) $createDevice->getReturnType() === 'int', 'CreateDevice returns int');
+$configuratorSource = file_get_contents(__DIR__ . '/../DimplexWPMConfigurator/module.php');
+check(str_contains($configuratorSource, 'createdInstanceId'), 'configurator rejects a failed instance creation before using the id');
+check(str_contains($configuratorSource, 'return 0;'), 'configurator returns 0 instead of false when creation fails');
 
 if ($failures > 0) {
     fwrite(STDERR, "{$failures} checks failed\n");

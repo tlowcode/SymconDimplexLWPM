@@ -128,11 +128,16 @@ class DimplexWPMConfigurator extends IPSModuleStrict
 
     public function CreateGateway(): int
     {
-        $id = IPS_CreateInstance(WpmProtocol::MODULE_GATEWAY);
+        $id = $this->createdInstanceId(IPS_CreateInstance(WpmProtocol::MODULE_GATEWAY));
+        if ($id === 0) {
+            $this->LogMessage('Gateway instance could not be created.', KL_ERROR);
+            return 0;
+        }
+
         IPS_SetName($id, 'Dimplex WPM Gateway');
         IPS_SetProperty($id, 'Transport', $this->ReadPropertyString('Transport'));
         IPS_SetProperty($id, 'ProfileId', $this->ReadPropertyString('ProfileId'));
-        IPS_ApplyChanges($id);
+        $this->applyCreatedInstance($id);
         $this->UpdateFormField('Instances', 'values', json_encode([]));
         $this->ReloadForm();
 
@@ -141,7 +146,12 @@ class DimplexWPMConfigurator extends IPSModuleStrict
 
     public function CreateDevice(): int
     {
-        $id = IPS_CreateInstance(WpmProtocol::MODULE_DEVICE);
+        $id = $this->createdInstanceId(IPS_CreateInstance(WpmProtocol::MODULE_DEVICE));
+        if ($id === 0) {
+            $this->LogMessage('Device instance could not be created.', KL_ERROR);
+            return 0;
+        }
+
         IPS_SetName($id, 'Dimplex WPM Device');
         IPS_SetProperty($id, 'ProfileId', $this->ReadPropertyString('ProfileId'));
 
@@ -162,10 +172,28 @@ class DimplexWPMConfigurator extends IPSModuleStrict
             IPS_SetProperty($id, $property, (bool) ($defaults[$group] ?? false));
         }
 
-        IPS_ApplyChanges($id);
+        $this->applyCreatedInstance($id);
         $this->ReloadForm();
 
         return $id;
+    }
+
+    private function createdInstanceId(mixed $id): int
+    {
+        if (!is_int($id) || $id <= 0 || !IPS_InstanceExists($id)) {
+            return 0;
+        }
+
+        return $id;
+    }
+
+    private function applyCreatedInstance(int $id): void
+    {
+        try {
+            IPS_ApplyChanges($id);
+        } catch (Throwable $exception) {
+            $this->LogMessage('Instance #' . $id . ' was created, but applying changes failed: ' . $exception->getMessage(), KL_ERROR);
+        }
     }
 
     /**
