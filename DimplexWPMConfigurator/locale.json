@@ -1,0 +1,32 @@
+{
+    "translations": {
+        "de": {
+            "Transport": "Transport",
+            "LWPM Modbus RTU": "LWPM Modbus RTU",
+            "NWPM Modbus TCP": "NWPM Modbus TCP",
+            "WPM variant / firmware profile": "WPM-Variante / Firmwareprofil",
+            "Optional register groups stay disabled until they are enabled on the device instance.": "Optionale Registergruppen bleiben deaktiviert, bis sie an der Geräteinstanz eingeschaltet werden.",
+            "Existing Dimplex instances": "Vorhandene Dimplex-Instanzen",
+            "Profile": "Profil",
+            "Create a gateway below a Modbus Gateway, then create a device below that gateway.": "Zuerst ein Gateway unter einem Modbus Gateway anlegen, danach ein Gerät unter diesem Gateway.",
+            "Create gateway instance": "Gateway-Instanz anlegen",
+            "Create device instance": "Geräteinstanz anlegen",
+            "Configurator ready": "Konfigurator bereit",
+            "Configurator inactive": "Konfigurator inaktiv"
+        },
+        "en": {
+            "Transport": "Transport",
+            "LWPM Modbus RTU": "LWPM Modbus RTU",
+            "NWPM Modbus TCP": "NWPM Modbus TCP",
+            "WPM variant / firmware profile": "WPM variant / firmware profile",
+            "Optional register groups stay disabled until they are enabled on the device instance.": "Optional register groups stay disabled until they are enabled on the device instance.",
+            "Existing Dimplex instances": "Existing Dimplex instances",
+            "Profile": "Profile",
+            "Create a gateway below a Modbus Gateway, then create a device below that gateway.": "Create a gateway below a Modbus Gateway, then create a device below that gateway.",
+            "Create gateway instance": "Create gateway instance",
+            "Create device instance": "Create device instance",
+            "Configurator ready": "Configurator ready",
+            "Configurator inactive": "Configurator inactive"
+        }
+    }
+}

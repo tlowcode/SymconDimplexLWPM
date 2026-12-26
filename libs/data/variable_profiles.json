@@ -1,0 +1,664 @@
+{
+  "Dimplex.Status": {
+    "type": 1,
+    "icon": "temperature-full",
+    "prefix": "",
+    "suffix": "",
+    "digits": 0,
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "associations": [
+      {
+        "value": 0,
+        "name": "Off",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 1,
+        "name": "Off",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 2,
+        "name": "Heating",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 3,
+        "name": "Pool",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 4,
+        "name": "Domestic hot water",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 5,
+        "name": "Cooling",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 10,
+        "name": "Defrost",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 11,
+        "name": "Flow monitoring",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 24,
+        "name": "Operating mode switch delay",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 30,
+        "name": "Lockout",
+        "icon": "",
+        "color": -1
+      }
+    ]
+  },
+  "Dimplex.Sperrmeldung": {
+    "type": 1,
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "digits": 0,
+    "min": 0,
+    "max": 42,
+    "step": 1,
+    "associations": [
+      {
+        "value": 0,
+        "name": "None",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 2,
+        "name": "Volume flow",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 5,
+        "name": "Function check",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 6,
+        "name": "High temperature limit",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 7,
+        "name": "System check",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 8,
+        "name": "Cooling switch delay",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 9,
+        "name": "Pump prerun",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 10,
+        "name": "Minimum runtime",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 11,
+        "name": "Grid load",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 12,
+        "name": "Switching cycle lock",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 13,
+        "name": "DHW reheating",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 14,
+        "name": "Regenerative",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 15,
+        "name": "Utility lock",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 16,
+        "name": "Soft starter",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 17,
+        "name": "Flow",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 18,
+        "name": "Heat pump operating limit",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 19,
+        "name": "High pressure",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 20,
+        "name": "Low pressure",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 21,
+        "name": "Heat source limit",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 23,
+        "name": "System limit",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 24,
+        "name": "Primary circuit load",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 25,
+        "name": "External lock",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 29,
+        "name": "Inverter",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 31,
+        "name": "Warm-up",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 33,
+        "name": "EVD initialization",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 34,
+        "name": "Second heat generator enabled",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 35,
+        "name": "Fault",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 38,
+        "name": "Heat pump communication master",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 39,
+        "name": "Heat pump fault master",
+        "icon": "",
+        "color": -1
+      }
+    ]
+  },
+  "Dimplex.Betriebsmodus": {
+    "type": 1,
+    "icon": "temperature-full",
+    "prefix": "",
+    "suffix": "",
+    "digits": 0,
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "associations": [
+      {
+        "value": 0,
+        "name": "Summer",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 1,
+        "name": "Winter",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 2,
+        "name": "Holiday",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 3,
+        "name": "Party",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 4,
+        "name": "Second heat generator",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 5,
+        "name": "Cooling",
+        "icon": "",
+        "color": -1
+      }
+    ]
+  },
+  "Dimplex.SmartGrid": {
+    "type": 1,
+    "icon": "bolt",
+    "prefix": "",
+    "suffix": "",
+    "digits": 0,
+    "min": 0,
+    "max": 13,
+    "step": 1,
+    "associations": [
+      {
+        "value": 0,
+        "name": "Hardware input",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 10,
+        "name": "Yellow / normal",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 11,
+        "name": "Green / boost",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 12,
+        "name": "Red / reduced",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 13,
+        "name": "Dark green / power stage 3",
+        "icon": "",
+        "color": -1
+      }
+    ]
+  },
+  "Dimplex.ParallelShift": {
+    "type": 1,
+    "icon": "temperature-quarter",
+    "prefix": "",
+    "suffix": " K",
+    "digits": 0,
+    "min": 0,
+    "max": 38,
+    "step": 1,
+    "associations": [
+      {
+        "value": 0,
+        "name": "-19",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 1,
+        "name": "-18",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 2,
+        "name": "-17",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 3,
+        "name": "-16",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 4,
+        "name": "-15",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 5,
+        "name": "-14",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 6,
+        "name": "-13",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 7,
+        "name": "-12",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 8,
+        "name": "-11",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 9,
+        "name": "-10",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 10,
+        "name": "-9",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 11,
+        "name": "-8",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 12,
+        "name": "-7",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 13,
+        "name": "-6",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 14,
+        "name": "-5",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 15,
+        "name": "-4",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 16,
+        "name": "-3",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 17,
+        "name": "-2",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 18,
+        "name": "-1",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 19,
+        "name": "0",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 20,
+        "name": "1",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 21,
+        "name": "2",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 22,
+        "name": "3",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 23,
+        "name": "4",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 24,
+        "name": "5",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 25,
+        "name": "6",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 26,
+        "name": "7",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 27,
+        "name": "8",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 28,
+        "name": "9",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 29,
+        "name": "10",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 30,
+        "name": "11",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 31,
+        "name": "12",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 32,
+        "name": "13",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 33,
+        "name": "14",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 34,
+        "name": "15",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 35,
+        "name": "16",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 36,
+        "name": "17",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 37,
+        "name": "18",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 38,
+        "name": "19",
+        "icon": "",
+        "color": -1
+      }
+    ]
+  },
+  "Dimplex.HeatingCurve": {
+    "type": 1,
+    "icon": "temperature-half",
+    "prefix": "",
+    "suffix": " \u00b0C",
+    "digits": 0,
+    "min": 20,
+    "max": 70,
+    "step": 1,
+    "associations": []
+  },
+  "Dimplex.HotWaterTemp": {
+    "type": 1,
+    "icon": "temperature-full",
+    "prefix": "",
+    "suffix": " \u00b0C",
+    "digits": 0,
+    "min": 10,
+    "max": 85,
+    "step": 1,
+    "associations": []
+  },
+  "Dimplex.KilowattHour": {
+    "type": 1,
+    "icon": "bolt",
+    "prefix": "",
+    "suffix": " kWh",
+    "digits": 0,
+    "min": 0,
+    "max": 65535,
+    "step": 1,
+    "associations": []
+  },
+  "Dimplex.KilowattHourTotal": {
+    "type": 2,
+    "icon": "bolt",
+    "prefix": "",
+    "suffix": " kWh",
+    "digits": 0,
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "associations": []
+  },
+  "Dimplex.RoomRelease": {
+    "type": 1,
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "digits": 0,
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "associations": [
+      {
+        "value": 1,
+        "name": "Heating only",
+        "icon": "",
+        "color": -1
+      },
+      {
+        "value": 3,
+        "name": "Heating and cooling",
+        "icon": "",
+        "color": -1
+      }
+    ]
+  }
+}

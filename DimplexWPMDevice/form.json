@@ -1,0 +1,29 @@
+{
+    "elements": [
+        { "type": "CheckBox", "name": "Active", "caption": "Active" },
+        { "type": "Select", "name": "ProfileId", "caption": "WPM variant / firmware profile", "options": [] },
+        { "type": "CheckBox", "name": "WritesEnabled", "caption": "Allow writes" },
+        { "type": "ExpansionPanel", "caption": "Register groups", "items": [
+            { "type": "CheckBox", "name": "GroupStatus", "caption": "Status and diagnostics" },
+            { "type": "CheckBox", "name": "GroupTemperatures", "caption": "Temperatures" },
+            { "type": "CheckBox", "name": "GroupOperation", "caption": "Operation and heating curve" },
+            { "type": "CheckBox", "name": "GroupHeat", "caption": "Heat quantities" },
+            { "type": "CheckBox", "name": "GroupHeatSource", "caption": "Heat source" },
+            { "type": "CheckBox", "name": "GroupPower", "caption": "Power" },
+            { "type": "CheckBox", "name": "GroupRoom", "caption": "Room control" },
+            { "type": "CheckBox", "name": "GroupTest", "caption": "Test / firmware" }
+        ]},
+        { "type": "Label", "caption": "Actions are enabled only for registers whose write function code is not 0." }
+    ],
+    "actions": [
+        { "type": "Button", "caption": "Update now", "onClick": "DWD_Update($id);" },
+        { "type": "TestCenter" }
+    ],
+    "status": [
+        { "code": 102, "icon": "active", "caption": "Device active" },
+        { "code": 104, "icon": "inactive", "caption": "Device inactive" },
+        { "code": 201, "icon": "error", "caption": "No WPM gateway parent" },
+        { "code": 202, "icon": "error", "caption": "Communication error" },
+        { "code": 203, "icon": "error", "caption": "Write rejected" }
+    ]
+}

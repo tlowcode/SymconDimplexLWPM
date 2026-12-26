@@ -1,0 +1,12 @@
+{
+    "id": "{D36BAE3A-0E80-4DE1-A74A-9C58F35E21E2}",
+    "name": "Dimplex WPM Gateway",
+    "type": 2,
+    "vendor": "Dimplex",
+    "aliases": ["LWPM", "NWPM", "WPM Gateway"],
+    "url": "https://github.com/tlowcode/SymconDimplexLWPM",
+    "parentRequirements": ["{E310B701-4AE7-458E-B618-EC13A1A6F6A8}"],
+    "childRequirements": ["{4EA13E05-12A6-4288-AFE5-EB2F7472E9A8}"],
+    "implemented": ["{D8EC7C74-BDD3-42DC-9F2C-2C7F06D6B39D}"],
+    "prefix": "DWG"
+}

@@ -1,0 +1,38 @@
+{
+    "translations": {
+        "de": {
+            "Transport": "Transport",
+            "LWPM Modbus RTU": "LWPM Modbus RTU",
+            "NWPM Modbus TCP": "NWPM Modbus TCP",
+            "First slave ID": "Erste Slave-ID",
+            "Last slave ID": "Letzte Slave-ID",
+            "Scan local network for Modbus TCP port 502": "Lokales Netz nach Modbus-TCP-Port 502 durchsuchen",
+            "Network CIDR": "Netzwerk-CIDR",
+            "Modbus TCP port": "Modbus-TCP-Port",
+            "Discovery is prepared for bus and network detection. A positive probe reads the status register and still needs confirmation on the real heat pump.": "Die Discovery ist für Bus- und Netzerkennung vorbereitet. Eine erfolgreiche Probe liest das Statusregister und muss an der realen Wärmepumpe bestätigt werden.",
+            "Discovery is scanning for Dimplex WPM devices...": "Discovery sucht nach Dimplex-WPM-Geräten...",
+            "Discovered devices": "Gefundene Geräte",
+            "Scan now": "Jetzt suchen",
+            "Discovery ready": "Discovery bereit",
+            "No gateway parent": "Kein Gateway als Parent",
+            "Scan failed": "Suche fehlgeschlagen"
+        },
+        "en": {
+            "Transport": "Transport",
+            "LWPM Modbus RTU": "LWPM Modbus RTU",
+            "NWPM Modbus TCP": "NWPM Modbus TCP",
+            "First slave ID": "First slave ID",
+            "Last slave ID": "Last slave ID",
+            "Scan local network for Modbus TCP port 502": "Scan local network for Modbus TCP port 502",
+            "Network CIDR": "Network CIDR",
+            "Modbus TCP port": "Modbus TCP port",
+            "Discovery is prepared for bus and network detection. A positive probe reads the status register and still needs confirmation on the real heat pump.": "Discovery is prepared for bus and network detection. A positive probe reads the status register and still needs confirmation on the real heat pump.",
+            "Discovery is scanning for Dimplex WPM devices...": "Discovery is scanning for Dimplex WPM devices...",
+            "Discovered devices": "Discovered devices",
+            "Scan now": "Scan now",
+            "Discovery ready": "Discovery ready",
+            "No gateway parent": "No gateway parent",
+            "Scan failed": "Scan failed"
+        }
+    }
+}

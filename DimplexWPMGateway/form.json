@@ -1,0 +1,85 @@
+{
+    "elements": [
+        {
+            "type": "CheckBox",
+            "name": "Active",
+            "caption": "Active"
+        },
+        {
+            "type": "Select",
+            "name": "Transport",
+            "caption": "Transport",
+            "options": [
+                { "caption": "LWPM Modbus RTU", "value": "rtu" },
+                { "caption": "NWPM Modbus TCP", "value": "tcp" }
+            ]
+        },
+        {
+            "type": "Select",
+            "name": "ProfileId",
+            "caption": "WPM variant / firmware profile",
+            "options": []
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "PollIntervalMs",
+            "caption": "Poll interval",
+            "suffix": "ms",
+            "minimum": 1000,
+            "maximum": 3600000
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "RequestDelayMs",
+            "caption": "Request delay",
+            "suffix": "ms",
+            "minimum": 0,
+            "maximum": 5000
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "CacheTtlMs",
+            "caption": "Cache lifetime",
+            "suffix": "ms",
+            "minimum": 0,
+            "maximum": 600000
+        },
+        {
+            "type": "Select",
+            "name": "ReadFunctionOverride",
+            "caption": "Register read function",
+            "options": [
+                { "caption": "Use profile default (FC 4, matching modbus.json)", "value": 0 },
+                { "caption": "Force FC 3 Read Holding Registers", "value": 3 },
+                { "caption": "Force FC 4 Read Input Registers", "value": 4 }
+            ]
+        },
+        {
+            "type": "CheckBox",
+            "name": "WriteProtection",
+            "caption": "Write protection"
+        },
+        {
+            "type": "Label",
+            "caption": "Place this gateway below the IP-Symcon Modbus Gateway. Device ID, RTU serial settings and TCP host stay on that parent."
+        }
+    ],
+    "actions": [
+        {
+            "type": "Button",
+            "caption": "Poll now",
+            "onClick": "DWG_Poll($id);"
+        },
+        {
+            "type": "Button",
+            "caption": "Clear cache",
+            "onClick": "DWG_ClearCache($id);"
+        }
+    ],
+    "status": [
+        { "code": 102, "icon": "active", "caption": "Gateway active" },
+        { "code": 104, "icon": "inactive", "caption": "Gateway inactive" },
+        { "code": 201, "icon": "error", "caption": "No Modbus Gateway parent" },
+        { "code": 202, "icon": "error", "caption": "Communication error" }
+    ]
+}

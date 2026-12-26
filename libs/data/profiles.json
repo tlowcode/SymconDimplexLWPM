@@ -1,0 +1,32 @@
+{
+  "profiles": [
+    {
+      "id": "lwpm_rtu_l23_m",
+      "name": "LWPM RTU, WPM L23/M",
+      "file": "lwpm_rtu_l23_m.json",
+      "transport": "rtu",
+      "default": true
+    },
+    {
+      "id": "lwpm_rtu_j",
+      "name": "LWPM RTU, WPM J / L up to L22.9",
+      "file": "lwpm_rtu_j.json",
+      "transport": "rtu",
+      "default": false
+    },
+    {
+      "id": "lwpm_rtu_h",
+      "name": "LWPM RTU, WPM H",
+      "file": "lwpm_rtu_h.json",
+      "transport": "rtu",
+      "default": false
+    },
+    {
+      "id": "nwpm_tcp_jlm",
+      "name": "NWPM TCP, WPM J/L/M",
+      "file": "nwpm_tcp_jlm.json",
+      "transport": "tcp",
+      "default": false
+    }
+  ]
+}

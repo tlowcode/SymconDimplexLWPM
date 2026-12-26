@@ -1,0 +1,12 @@
+{
+    "id": "{1CCA7AED-0FD1-45BE-9DEC-331390F369A6}",
+    "name": "Dimplex WPM Discovery",
+    "type": 5,
+    "vendor": "Dimplex",
+    "aliases": ["WPM Discovery"],
+    "url": "https://github.com/tlowcode/SymconDimplexLWPM",
+    "parentRequirements": ["{D8EC7C74-BDD3-42DC-9F2C-2C7F06D6B39D}"],
+    "childRequirements": [],
+    "implemented": ["{4EA13E05-12A6-4288-AFE5-EB2F7472E9A8}"],
+    "prefix": "DWDISC"
+}

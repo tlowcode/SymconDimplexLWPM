@@ -1,0 +1,833 @@
+{
+    "Addresses": [
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Status",
+            "Profile": "Dimplex.Status",
+            "ReadAddress": 103,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 5,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Außentemperaturfühler",
+            "Profile": "Netatmo.Temperatur",
+            "ReadAddress": 1,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 5,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Temperatur Warmwasser",
+            "Profile": "~Temperature",
+            "ReadAddress": 3,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 5,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Temperatur Warmwassersoll",
+            "Profile": "~Temperature",
+            "ReadAddress": 58,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Betriebsmodus",
+            "Profile": "Dimplex.Betriebsmodus",
+            "ReadAddress": 222,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 222,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 5,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Temperatur Rücklaufsoll",
+            "Profile": "~Temperature",
+            "ReadAddress": 53,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 5,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Temperatur Rücklauf",
+            "Profile": "~Temperature",
+            "ReadAddress": 2,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 5,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Temperatur Vorlauf",
+            "Profile": "~Temperature",
+            "ReadAddress": 5,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": false,
+            "ByteOrder": -1,
+            "DataType": 5,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Temperatur Wärmequelleneintritt",
+            "Profile": "~Temperature",
+            "ReadAddress": 6,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": false,
+            "ByteOrder": -1,
+            "DataType": 5,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Temperatur Wärmequellenaustritt",
+            "Profile": "~Temperature",
+            "ReadAddress": 7,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Sperrmeldungen",
+            "Profile": "Dimplex.Sperrmeldung",
+            "ReadAddress": 104,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 0,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "SmartGrid ID2",
+            "Profile": "~Switch.KNX",
+            "ReadAddress": 3,
+            "ReadFunctionCode": 1,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 0,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "SmartGrid ID1",
+            "Profile": "~Switch.KNX",
+            "ReadAddress": 4,
+            "ReadFunctionCode": 1,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 5,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Aussentemperatur BMS (extern)",
+            "Profile": "~Temperature",
+            "ReadAddress": 112,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 112,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Warmwasser Maximaltemperatur",
+            "Profile": "",
+            "ReadAddress": 255,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 255,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Warmwasser-Solltemperatur",
+            "Profile": "",
+            "ReadAddress": 254,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 254,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "SmartGrid",
+            "Profile": "",
+            "ReadAddress": 374,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 374,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Warmwasser Minimaltemperatur",
+            "Profile": "",
+            "ReadAddress": 352,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 352,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": false,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Leist_Elekt",
+            "Profile": "~Watt",
+            "ReadAddress": 377,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": false,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Leist_Heiz",
+            "Profile": "~Watt",
+            "ReadAddress": 375,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Parallelverschiebung",
+            "Profile": "",
+            "ReadAddress": 243,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 243,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Heizkurvenendpunkt",
+            "Profile": "",
+            "ReadAddress": 245,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 245,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Hysterese",
+            "Profile": "~Temperature.Difference",
+            "ReadAddress": 47,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 47,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": false,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Raumadresse",
+            "Profile": "",
+            "ReadAddress": 64,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 64,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": false,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Raumtemperatur Ist",
+            "Profile": "~Temperature",
+            "ReadAddress": 11,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 11,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": false,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Raumtemperatur Soll",
+            "Profile": "~Temperature.Room",
+            "ReadAddress": 288,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 288,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": false,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0.1,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Raumfeuchte",
+            "Profile": "~Humidity.F",
+            "ReadAddress": 13,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 13,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": false,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Raumfreigabe",
+            "Profile": "",
+            "ReadAddress": 371,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 371,
+            "WriteFunctionCode": 6
+        },
+        {
+            "Active": false,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Test",
+            "Profile": "",
+            "ReadAddress": 67,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Wärmemenge Heizen 1-4",
+            "Profile": "",
+            "ReadAddress": 303,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Wärmemenge Heizen 5-8",
+            "Profile": "",
+            "ReadAddress": 304,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Wärmemenge Heizen 9-12",
+            "Profile": "",
+            "ReadAddress": 305,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Wärmemenge Warmwasser 1-4",
+            "Profile": "",
+            "ReadAddress": 306,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Wärmemenge Warmwasser 5-8",
+            "Profile": "",
+            "ReadAddress": 307,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        },
+        {
+            "Active": true,
+            "ByteOrder": -1,
+            "DataType": 2,
+            "Factor": 0,
+            "Ident": "",
+            "Length": 0,
+            "Name": "Wärmemenge Warmwasser 9-12",
+            "Profile": "",
+            "ReadAddress": 308,
+            "ReadFunctionCode": 4,
+            "Translation": [],
+            "WriteAddress": 0,
+            "WriteFunctionCode": 0
+        }
+    ],
+    "ByteOrder": 0,
+    "Profiles": {
+        "Dimplex.Betriebsmodus": {
+            "Associations": [
+                {
+                    "Color": -1,
+                    "Icon": "sun-bright",
+                    "Name": "Sommer",
+                    "Value": 0.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "snowflake",
+                    "Name": "Winter",
+                    "Value": 1.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "briefcase-arrow-right",
+                    "Name": "Urlaub",
+                    "Value": 2.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "party-horn",
+                    "Name": "Party",
+                    "Value": 3.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "temperature-sun",
+                    "Name": "2. Wärmeerzeuger",
+                    "Value": 4.0
+                }
+            ],
+            "Digits": 0,
+            "Icon": "temperature-full",
+            "MaxValue": 5.0,
+            "MinValue": 0.0,
+            "Prefix": "",
+            "StepSize": 1.0,
+            "Suffix": "",
+            "Type": 1
+        },
+        "Dimplex.Sperrmeldung": {
+            "Associations": [
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Volumenstrom",
+                    "Value": 2.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Funktionskontrolle",
+                    "Value": 5.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Einsatzgrenze HT",
+                    "Value": 6.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Systemkontrolle",
+                    "Value": 7.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Pumpenvorlauf",
+                    "Value": 9.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Mindeststandzeit",
+                    "Value": 10.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Netzbelastung",
+                    "Value": 11.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Schaltspielsperre",
+                    "Value": 12.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Warmwasser Nacherwärmung",
+                    "Value": 13.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Regenerativ",
+                    "Value": 14.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "EVU-Sperre",
+                    "Value": 15.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Sanftanlasser",
+                    "Value": 16.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Durchfluss",
+                    "Value": 17.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Einsatzgrenze Wärmepumpe",
+                    "Value": 18.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Hochdruck",
+                    "Value": 19.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Niederdruck",
+                    "Value": 20.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Einsatzgrenze Wärmequelle",
+                    "Value": 21.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "System Grenze",
+                    "Value": 23.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Last Primärkreis",
+                    "Value": 24.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Sperre Extern",
+                    "Value": 25.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Inverter",
+                    "Value": 29.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Aufwärmen",
+                    "Value": 31.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "EvD Initialisierung",
+                    "Value": 33.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "2.Wärmeerzeuger freigegeben",
+                    "Value": 34.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "",
+                    "Name": "Störung",
+                    "Value": 35.0
+                }
+            ],
+            "Digits": 0,
+            "Icon": "",
+            "MaxValue": 100.0,
+            "MinValue": 0.0,
+            "Prefix": "",
+            "StepSize": 1.0,
+            "Suffix": "",
+            "Type": 1
+        },
+        "Dimplex.Status": {
+            "Associations": [
+                {
+                    "Color": -1,
+                    "Icon": "pause",
+                    "Name": "Aus",
+                    "Value": 0.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "heat",
+                    "Name": "Heizen",
+                    "Value": 2.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "arrow-up-from-ground-water",
+                    "Name": "Warmwasser",
+                    "Value": 4.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "snowflake-droplets",
+                    "Name": "Abtauen",
+                    "Value": 10.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "arrow-progress",
+                    "Name": "Durchflussüberwachung",
+                    "Value": 11.0
+                },
+                {
+                    "Color": -1,
+                    "Icon": "ban",
+                    "Name": "Sperre",
+                    "Value": 30.0
+                }
+            ],
+            "Digits": 0,
+            "Icon": "temperature-full",
+            "MaxValue": 30.0,
+            "MinValue": 0.0,
+            "Prefix": "",
+            "StepSize": 1.0,
+            "Suffix": "",
+            "Type": 1
+        },
+        "KilowattStunde": {
+            "Associations": [],
+            "Digits": 0,
+            "Icon": "",
+            "MaxValue": 100000.0,
+            "MinValue": 0.0,
+            "Prefix": "",
+            "StepSize": 1.0,
+            "Suffix": " kWh",
+            "Type": 1
+        },
+        "Netatmo.Temperatur": {
+            "Associations": [],
+            "Digits": 1,
+            "Icon": "Temperature",
+            "MaxValue": 30.0,
+            "MinValue": -10.0,
+            "Prefix": "",
+            "StepSize": 0.0,
+            "Suffix": " °C",
+            "Type": 2
+        }
+    },
+    "Requests": {
+        "DataBlocks": [],
+        "Interval": 1000,
+        "Type": 0
+    },
+    "VirtualAddresses": [
+        {
+            "Active": true,
+            "Ident": "",
+            "Name": "Wärmemenge Heizen",
+            "Profile": "KilowattStunde",
+            "ReadAction": "return (GetValue(40435) * 100000000) + (GetValue(20422) * 10000) + GetValue(51348);",
+            "Translation": [],
+            "VariableType": 1,
+            "WriteAction": ""
+        },
+        {
+            "Active": true,
+            "Ident": "",
+            "Name": "Wärmemenge WW",
+            "Profile": "KilowattStunde",
+            "ReadAction": "return (GetValue(34512) * 100000000) + (GetValue(48407) * 10000) + GetValue(15376);",
+            "Translation": [],
+            "VariableType": 1,
+            "WriteAction": ""
+        }
+    ]
+}

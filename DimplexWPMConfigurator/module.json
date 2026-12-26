@@ -1,0 +1,12 @@
+{
+    "id": "{1FCB62FF-C635-46CB-AEC2-EB60FF2F447D}",
+    "name": "Dimplex WPM Configurator",
+    "type": 4,
+    "vendor": "Dimplex",
+    "aliases": ["WPM Configurator"],
+    "url": "https://github.com/tlowcode/SymconDimplexLWPM",
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "DWC"
+}
