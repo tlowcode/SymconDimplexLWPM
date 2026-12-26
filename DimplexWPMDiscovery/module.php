@@ -22,6 +22,14 @@ class DimplexWPMDiscovery extends IPSModuleStrict
         $this->SetBuffer('SearchActive', json_encode(false));
     }
 
+    public function GetCompatibleParents(): string
+    {
+        return json_encode([
+            'type' => 'require',
+            'moduleIDs' => [WpmProtocol::MODULE_GATEWAY]
+        ], JSON_THROW_ON_ERROR);
+    }
+
     public function ApplyChanges(): void
     {
         parent::ApplyChanges();
@@ -273,12 +281,5 @@ class DimplexWPMDiscovery extends IPSModuleStrict
         }
 
         return 0;
-    }
-
-    private function HasActiveParent(): bool
-    {
-        $instance = IPS_GetInstance($this->InstanceID);
-        $parentId = (int) ($instance['ConnectionID'] ?? 0);
-        return $parentId > 0 && IPS_InstanceExists($parentId);
     }
 }

@@ -25,6 +25,14 @@ class DimplexWPMGateway extends IPSModuleStrict
         $this->SetBuffer('ChildConfig', json_encode(new stdClass()));
     }
 
+    public function GetCompatibleParents(): string
+    {
+        return json_encode([
+            'type' => 'require',
+            'moduleIDs' => [WpmProtocol::MODBUS_GATEWAY_MODULE]
+        ], JSON_THROW_ON_ERROR);
+    }
+
     public function ApplyChanges(): void
     {
         parent::ApplyChanges();
@@ -40,7 +48,7 @@ class DimplexWPMGateway extends IPSModuleStrict
             return;
         }
 
-        if (!$this->HasActiveParent()) {
+        if (!$this->hasModbusParent()) {
             $this->SetTimerInterval('PollTimer', 0);
             $this->SetStatus(201);
             return;
@@ -103,7 +111,7 @@ class DimplexWPMGateway extends IPSModuleStrict
 
     public function Poll(): void
     {
-        if (!$this->ReadPropertyBoolean('Active') || !$this->HasActiveParent()) {
+        if (!$this->ReadPropertyBoolean('Active') || !$this->hasModbusParent()) {
             return;
         }
 
@@ -346,15 +354,14 @@ class DimplexWPMGateway extends IPSModuleStrict
         return (int) floor(microtime(true) * 1000);
     }
 
-    private function HasActiveParent(): bool
+    private function hasModbusParent(): bool
     {
-        $instance = IPS_GetInstance($this->InstanceID);
-        $parentId = (int) ($instance['ConnectionID'] ?? 0);
-        if ($parentId <= 0) {
+        if (!$this->HasActiveParent()) {
             return false;
         }
 
-        if (!IPS_InstanceExists($parentId)) {
+        $parentId = (int) (IPS_GetInstance($this->InstanceID)['ConnectionID'] ?? 0);
+        if ($parentId <= 0 || !IPS_InstanceExists($parentId)) {
             return false;
         }
 

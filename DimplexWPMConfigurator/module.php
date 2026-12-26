@@ -13,6 +13,11 @@ class DimplexWPMConfigurator extends IPSModuleStrict
         $this->RegisterPropertyString('Transport', 'rtu');
     }
 
+    public function GetCompatibleParents(): string
+    {
+        return '{}';
+    }
+
     public function ApplyChanges(): void
     {
         parent::ApplyChanges();
